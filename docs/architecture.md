@@ -544,7 +544,7 @@ noca router
 │   │   [--timeout <seconds>]        Per-request timeout (default: 60)
 │   │
 │   ├── list                       List all alias-to-model mappings
-│   │                              Shows: ALIAS, PROVIDER, MODEL, TIMEOUT
+│   │                              Shows: ALIAS, PROVIDER, MODEL, CAPABILITY, TIMEOUT
 │   │
 │   └── remove <alias>             Remove a route by alias
 │
@@ -552,7 +552,7 @@ noca router
 │   │
 │   ├── create                     Create a new provider
 │   │   --name <name>                Provider name (e.g. nvidia-prod)
-│   │   --type <type>                nvidia | openai | anthropic | local
+│   │   --type <type>                nvidia | nvcf | openai | anthropic | local
 │   │   [--base-url <url>]           Override default base URL (required for local)
 │   │   [--api-key-env <var>]        Override default env var name for API key
 │   │   [--api-key-stdin]            Read a process-local key from stdin, not argv
@@ -574,7 +574,7 @@ noca router
 │   │                              Errors if provider does not exist (no upsert).
 │   │
 │   ├── list                       List providers with credential status
-│   │                              Shows: NAME, TYPE, KEY ENV, CREDENTIALS (ok/missing/n/a)
+│   │                              Shows: NAME, TYPE, KEY SOURCE, CREDENTIALS (ok/missing/n/a)
 │   │
 │   └── delete <name>              Remove a provider
 │                                  Blocked if any route still references the provider
