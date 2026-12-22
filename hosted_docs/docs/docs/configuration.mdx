@@ -54,7 +54,7 @@ Use `router provider`, `router route`, and `guardrail` commands to validate and 
 
 | Field | Contract |
 | --- | --- |
-| `listen` | Default `:8090`; the inference contract uses fixed port 8090 |
+| `listen` | Default `127.0.0.1:8090` (loopback only; any other value is rejected); the inference contract uses fixed port 8090 |
 | `public_url` | Managed sandbox base URL: `http://host.openshell.internal:8090/v1` |
 | `providers.<name>.type` | `nvidia`, `nvcf`, `openai`, `anthropic`, or `local` |
 | `providers.<name>.base_url` | Optional provider API base override for hosted providers; required for local providers and parser routes (the complete upstream POST URL) |
