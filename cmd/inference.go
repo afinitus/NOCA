@@ -487,7 +487,7 @@ var routerProviderUpdateCmd = &cobra.Command{
 		keyFromStdin, _ := cmd.Flags().GetBool(apiKeyStdinFlagName)
 
 		if providerType == "" && baseURL == "" && apiKeyEnv == "" && apiKeyRef == "" && !keyFromStdin {
-			return fmt.Errorf("at least one of --type, --base-url, --api-key-env, or --api-key-stdin is required")
+			return fmt.Errorf("at least one of --type, --base-url, --api-key-ref, --api-key-env, or --api-key-stdin is required")
 		}
 
 		// If --api-key-stdin is provided, inject it into the process env so the
