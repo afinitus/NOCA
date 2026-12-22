@@ -272,6 +272,8 @@ class Runtime:
 def control_task(root, task_id, kind):
     store = Store(root)
     request = store.queue_control(task_id, kind+'-'+uuid4().hex, kind)
+    if request['status'] == 'applied':
+        return request
     try:
         with store.runner(task_id, control=True, recover=True) as token:
             task = store.read_task(task_id)
