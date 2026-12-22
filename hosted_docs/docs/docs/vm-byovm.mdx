@@ -129,12 +129,12 @@ The localhost tunnel avoids direct browser access to the Multipass guest IP on m
 
 ```bash
 noca vm credentials <vm-name>
-noca vm tunnel <vm-name>
+noca vm tunnel <vm-name> --local-port <port>
 ```
 
 `vm credentials` reveals the stored connection credentials and available desktop/tunnel details. Managed Multipass noVNC uses a localhost URL backed by `vm tunnel`. A BYOVM target needs its own VNC/noVNC installation; controller registration alone does not create one.
 
-`vm tunnel` forwards an existing noVNC HTTP service over SSH. It defaults to a loopback listener and target port 6080. Use `--local-port` to select a host port, `--remote-port` for a different target port, and `--local-host` to change the bind address. Keep the command running while using the forwarded desktop.
+`vm tunnel` forwards an existing noVNC HTTP service over SSH. It defaults to a loopback listener and target port 6080. `--local-port` is required and selects the host port; use `--remote-port` for a different target port, and `--local-host` to change the bind address. Keep the command running while using the forwarded desktop.
 
 A direct target-hosted HTTP noVNC URL does not provide SSH tunnel encryption. Desktop access is separate from the HTTPS controller APIs on ports 8000, 8001, and 8002. Local targets registered without SSH do not support this SSH tunnel path.
 
