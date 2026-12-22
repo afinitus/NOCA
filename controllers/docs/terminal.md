@@ -324,7 +324,7 @@ concurrent work is possible.
 | POST | `/operation/state` | Get the current state of the terminal operator. |
 | POST | `/operation/cleanup` | Remove completed operation records. |
 
-The application also exposes `GET /`, `GET /health`, and `GET /config`. The health endpoint does not execute a shell command. See the running `/openapi.json` for query parameters and response models.
+The application also exposes `GET /`, `GET /health`, `GET /test`, and `GET /status`. The health endpoint does not execute a shell command. See the running `/openapi.json` for query parameters and response models.
 
 ## Shutdown and native process ownership
 
