@@ -3,7 +3,7 @@ title: Agent overview
 description: Components of the native NOCA agent and how a request becomes finished work.
 ---
 
-The native agent is a Python program, `noca-agent`, that runs inside an OpenShell sandbox. It does not host the target machine. It controls a **target** through the three HTTPS [controllers](/docs/how-it-works#controllers) and asks one or more models what to do next. The [NOCA CLI](/docs/docs/cli-reference) provisions the sandbox, links the target, and routes inference for you; this section explains what happens inside.
+The native agent is a Python program, `noca-agent`, that runs inside an OpenShell sandbox. It does not host the target machine. It controls a **target** through the three HTTPS [controllers](/docs/how-it-works#three-controller-request-contracts) and asks one or more models what to do next. The [NOCA CLI](/docs/docs/cli-reference) provisions the sandbox, links the target, and routes inference for you; this section explains what happens inside.
 
 ```mermaid
 flowchart TB
@@ -35,7 +35,7 @@ The orchestrator is the only part that decides what a task's state is. Models pr
 
 ## Models
 
-The agent can use a different model for each role. The `planner` model does both planning and the final assessment. Each executor uses the model for its profile (`computer_use`, `browser_use`, or `terminal_use`). The `vision` model answers image-inspection requests, so a text-only executor can still look at a screenshot again. `default` is a shared fallback for any role you do not configure. The agent uses OpenAI-compatible endpoints; choose models that support the tools, structured outputs, and image inputs their roles require. No model weights are bundled. In a managed sandbox these roles are served through the [inference router](/docs/docs/inference); the settings are in [Configuration](/docs/docs/configuration#models). An optional [screen parser](/docs/docs/inference#screen-parser) adds element bounding boxes to screenshot observations in native autonomous tasks, without a model call from the agent. If parsing fails, the screenshot is kept and a `parser_error` is added. Lite does not run the parser.
+The agent can use a different model for each role. The `planner` model does both planning and the final assessment. Each executor uses the model for its profile (`computer_use`, `browser_use`, or `terminal_use`). The `vision` model answers image-inspection requests, so a text-only executor can still look at a screenshot again. `default` is a shared fallback for any role you do not configure. The agent uses OpenAI-compatible endpoints; choose models that support the tools, structured outputs, and image inputs their roles require. No model weights are bundled. In a managed sandbox these roles are served through the [inference router](/docs/docs/inference); the settings are in [Configuration](/docs/docs/configuration#model-entries). An optional [screen parser](/docs/docs/inference#screen-parser) adds element bounding boxes to screenshot observations in native autonomous tasks, without a model call from the agent. If parsing fails, the screenshot is kept and a `parser_error` is added. Lite does not run the parser.
 
 ## Profiles
 
